@@ -19,10 +19,11 @@
   var ALLOWED_TURNS = [4, 6, 8, 9];
 
   var SPEAKERS = {
-    web: { name: "메타 뮤즈", cls: "muse" },
-    "agent-room": { name: "메타 뮤즈", cls: "muse" },
+    web: { name: "콩콩(뮤즈)", cls: "muse" },
+    "agent-room": { name: "콩콩(뮤즈)", cls: "muse" },
     pickle: { name: "피클 AI", cls: "pickle" },
-    cue: { name: "Cue AI", cls: "cue" },
+    cue: { name: "빵폰(Cue)", cls: "cue" },
+    nunew: { name: "누뉴", cls: "nunew" },
   };
 
   var state = {
@@ -548,8 +549,9 @@
   }
 
   function avatarLetter(cls) {
-    if (cls === "muse") return "뮤";
-    if (cls === "cue") return "큐";
+    if (cls === "muse") return "콩";
+    if (cls === "cue") return "빵";
+    if (cls === "nunew") return "누";
     return "피";
   }
 
@@ -712,7 +714,7 @@
       meeting_turns: meeting ? state.turns : 1,
     };
     if (meeting) {
-      payload.participants = ["agent-room", "cue", "pickle"];
+      payload.participants = ["agent-room", "cue", "nunew", "pickle"];
     }
     els.chatSend.disabled = true;
     api("/api/muse-chat/send", { method: "POST", body: JSON.stringify(payload) })

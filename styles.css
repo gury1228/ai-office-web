@@ -482,6 +482,12 @@ button {
   border: 1px solid #b8d7fb;
 }
 
+.avatar.nunew {
+  background: #fff1e8;
+  color: #9a3412;
+  border: 1px solid #fbd3b8;
+}
+
 /* 입력 카드 */
 .composer-card {
   background: var(--surface-soft);
@@ -848,6 +854,12 @@ button {
   border-top-left-radius: 5px;
 }
 
+.msg.nunew .bubble {
+  background: #fff5ee;
+  border: 1px solid #fcdac4;
+  border-top-left-radius: 5px;
+}
+
 .turn-badge {
   font-size: 10px;
   font-weight: 700;
@@ -936,6 +948,10 @@ button {
 
 .msg.cue .bubble.typing {
   color: #164b8a;
+}
+
+.msg.nunew .bubble.typing {
+  color: #9a3412;
 }
 
 .bubble.typing span:nth-child(2) {
