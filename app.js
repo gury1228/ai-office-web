@@ -16,12 +16,13 @@
 
   var ORDER_POLL_MS = 25000;
   var FEED_POLL_MS = 28000;
-  var ALLOWED_TURNS = [4, 6, 8];
+  var ALLOWED_TURNS = [4, 6, 8, 9];
 
   var SPEAKERS = {
     web: { name: "메타 뮤즈", cls: "muse" },
     "agent-room": { name: "메타 뮤즈", cls: "muse" },
     pickle: { name: "피클 AI", cls: "pickle" },
+    cue: { name: "Cue AI", cls: "cue" },
   };
 
   var state = {
@@ -546,6 +547,12 @@
     );
   }
 
+  function avatarLetter(cls) {
+    if (cls === "muse") return "뮤";
+    if (cls === "cue") return "큐";
+    return "피";
+  }
+
   function agentBubble(item) {
     var sp = speaker(item.source);
     var badge = item.meeting_id
@@ -553,7 +560,7 @@
       : "";
     return (
       '<div class="msg ' + sp.cls + '">' +
-      '<span class="avatar ' + sp.cls + '" aria-hidden="true">' + (sp.cls === "muse" ? "뮤" : "피") + "</span>" +
+      '<span class="avatar ' + sp.cls + '" aria-hidden="true">' + avatarLetter(sp.cls) + "</span>" +
       '<div class="bubble-wrap">' +
       '<div class="name">' + escapeHtml(sp.name) + badge +
       "<time>" + escapeHtml(fmtTime(item.replied_at || item.created_at)) + "</time></div>" +
@@ -570,7 +577,7 @@
       : "";
     return (
       '<div class="msg ' + sp.cls + '">' +
-      '<span class="avatar ' + sp.cls + '" aria-hidden="true">' + (sp.cls === "muse" ? "뮤" : "피") + "</span>" +
+      '<span class="avatar ' + sp.cls + '" aria-hidden="true">' + avatarLetter(sp.cls) + "</span>" +
       '<div class="bubble-wrap">' +
       '<div class="name">' + escapeHtml(sp.name) + badge + "</div>" +
       '<div class="bubble typing" aria-label="답변 준비 중"><span></span><span></span><span></span></div>' +
@@ -704,6 +711,9 @@
       source: "agent-room",
       meeting_turns: meeting ? state.turns : 1,
     };
+    if (meeting) {
+      payload.participants = ["agent-room", "cue", "pickle"];
+    }
     els.chatSend.disabled = true;
     api("/api/muse-chat/send", { method: "POST", body: JSON.stringify(payload) })
       .then(function (data) {

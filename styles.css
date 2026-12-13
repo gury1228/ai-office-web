@@ -476,6 +476,12 @@ button {
   border: 1px solid var(--mint-line);
 }
 
+.avatar.cue {
+  background: #e6f2ff;
+  color: #164b8a;
+  border: 1px solid #b8d7fb;
+}
+
 /* 입력 카드 */
 .composer-card {
   background: var(--surface-soft);
@@ -836,6 +842,12 @@ button {
   border-top-left-radius: 5px;
 }
 
+.msg.cue .bubble {
+  background: #eff6ff;
+  border: 1px solid #c6defc;
+  border-top-left-radius: 5px;
+}
+
 .turn-badge {
   font-size: 10px;
   font-weight: 700;
@@ -920,6 +932,10 @@ button {
 
 .msg.pickle .bubble.typing {
   color: var(--mint-ink);
+}
+
+.msg.cue .bubble.typing {
+  color: #164b8a;
 }
 
 .bubble.typing span:nth-child(2) {
