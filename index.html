@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <title>AI 비서실 · 피클 × 메타 뮤즈</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f2328'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23FEE500'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <!-- 로그인 -->
+    <div id="login-view" class="login-screen">
+      <div class="login-card">
+        <div class="login-brand">
+          <span class="brand-mark big" aria-hidden="true">✦</span>
+          <h1>AI 비서실</h1>
+          <p>피클과 메타 뮤즈가 함께 답하는 비서실</p>
+        </div>
+        <div id="login-body" class="login-body">
+          <div id="google-button" class="google-button"></div>
+          <p class="login-note">허용된 Google 계정만 들어올 수 있어요.</p>
+        </div>
+        <p id="login-error" class="login-error" hidden></p>
+      </div>
+      <p class="login-foot">세션은 이 브라우저 탭에만 보관됩니다.</p>
+    </div>
+
+    <!-- 앱 -->
+    <div id="app-view" class="app-shell" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <div class="brand-copy">
+            <h1>AI 비서실</h1>
+            <p>피클 × 메타 뮤즈</p>
+          </div>
+        </div>
+        <div class="user-area">
+          <span class="user-chip" id="user-email" title="로그인한 계정"></span>
+          <button type="button" id="logout" class="ghost-btn">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="비서실 화면">
+        <button
+          type="button"
+          id="tab-orders"
+          class="tab active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-orders"
+          data-tab="orders"
+        >
+          <span>비서실 지시</span>
+          <span class="tab-badge" id="orders-badge" hidden></span>
+        </button>
+        <button
+          type="button"
+          id="tab-chat"
+          class="tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-chat"
+          data-tab="chat"
+        >
+          <span>에이전트 채팅방</span>
+          <span class="tab-badge" id="chat-badge" hidden></span>
+        </button>
+      </nav>
+
+      <main class="app-main">
+        <!-- 탭 1: 비서실 지시 -->
+        <section id="panel-orders" class="panel orders-panel" role="tabpanel" aria-labelledby="tab-orders">
+          <div class="panel-head">
+            <h2>한 번만 물어보기</h2>
+            <p>대상을 고르고 지시하면, 답이 도착하는 대로 여기에 쌓여요.</p>
+          </div>
+
+          <div class="target-grid" role="radiogroup" aria-label="지시 대상">
+            <button type="button" class="target-card selected" role="radio" aria-checked="true" data-target="web">
+              <span class="avatar muse">뮤</span>
+              <span class="target-copy">
+                <strong>메타 뮤즈</strong>
+                <small>기획 · 아이디어 · 카피</small>
+              </span>
+              <span class="target-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="target-card" role="radio" aria-checked="false" data-target="pickle">
+              <span class="avatar pickle">피</span>
+              <span class="target-copy">
+                <strong>피클 AI</strong>
+                <small>실행 · 일정 · 자료 확인</small>
+              </span>
+              <span class="target-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+
+          <form id="order-form" class="composer-card">
+            <label for="order-input" class="sr-only">지시 내용</label>
+            <textarea
+              id="order-input"
+              rows="3"
+              placeholder="예: 이번 주 신제품 홍보 문구 3개만 뽑아 줘"
+            ></textarea>
+            <div class="composer-actions">
+              <span class="hint" id="order-hint">메타 뮤즈에게 1회 질문</span>
+              <button type="submit" class="primary-btn" id="order-send">보내기</button>
+            </div>
+          </form>
+
+          <div class="section-title">
+            <h3>보낸 지시</h3>
+            <span class="count-pill" id="order-count">0</span>
+          </div>
+          <div id="order-list" class="order-list"></div>
+        </section>
+
+        <!-- 탭 2: 에이전트 채팅방 -->
+        <section
+          id="panel-chat"
+          class="panel chat-panel"
+          role="tabpanel"
+          aria-labelledby="tab-chat"
+          hidden
+        >
+          <div class="chat-head">
+            <div class="chat-title">
+              <span class="live-dot" id="live-dot" aria-hidden="true"></span>
+              <div>
+                <h2>에이전트 채팅방</h2>
+                <p id="chat-status">질문을 보내면 답이 이어져요</p>
+              </div>
+            </div>
+            <div class="chat-tools">
+              <button type="button" id="chat-restore" class="ghost-btn" hidden>되돌리기</button>
+              <button type="button" id="chat-clear" class="ghost-btn">정리</button>
+            </div>
+          </div>
+
+          <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+          <div class="chat-composer">
+            <div class="mode-row">
+              <div class="segmented" role="group" aria-label="질문 방식">
+                <button type="button" id="mode-single" class="active" aria-pressed="true">💬 1회 질문</button>
+                <button type="button" id="mode-meeting" aria-pressed="false">🤝 자동 회의</button>
+              </div>
+              <div id="turn-pills" class="turn-pills" role="group" aria-label="회의 턴 수" hidden>
+                <button type="button" class="turn-pill" data-turns="4">4턴</button>
+                <button type="button" class="turn-pill" data-turns="6">6턴</button>
+                <button type="button" class="turn-pill" data-turns="8">8턴</button>
+              </div>
+            </div>
+            <form id="chat-form" class="input-row">
+              <label for="chat-input" class="sr-only">메시지</label>
+              <textarea
+                id="chat-input"
+                rows="1"
+                placeholder="무엇이든 물어보세요"
+              ></textarea>
+              <button type="submit" class="primary-btn" id="chat-send">보내기</button>
+            </form>
+            <p class="composer-note" id="composer-note">메타 뮤즈가 먼저 답해요</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
