@@ -444,7 +444,7 @@
           '<article class="order-card">' +
           '<div class="order-meta">' +
           '<span class="tag ' + sp.cls + '"><span class="avatar tiny ' + sp.cls + '">' +
-          (sp.cls === "muse" ? "뮤" : "피") +
+          avatarLetter(sp.cls) +
           "</span>" + escapeHtml(sp.name) + "</span>" +
           "<time>" + escapeHtml(fmtTime(item.created_at)) + "</time>" +
           status +
@@ -458,14 +458,13 @@
   }
 
   function selectTarget(target) {
-    state.target = target === "pickle" ? "pickle" : "web";
+    state.target = target === "pickle" || target === "cue" || target === "nunew" ? target : "web";
     els.targetCards.forEach(function (card) {
       var selected = card.dataset.target === state.target;
       card.classList.toggle("selected", selected);
       card.setAttribute("aria-checked", String(selected));
     });
-    els.orderHint.textContent =
-      state.target === "pickle" ? "피클 AI에게 1회 질문" : "메타 뮤즈에게 1회 질문";
+    els.orderHint.textContent = speaker(state.target).name + "에게 1회 질문";
   }
 
   function sendOrder(event) {

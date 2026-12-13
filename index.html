@@ -82,10 +82,26 @@
 
           <div class="target-grid" role="radiogroup" aria-label="지시 대상">
             <button type="button" class="target-card selected" role="radio" aria-checked="true" data-target="web">
-              <span class="avatar muse">뮤</span>
+              <span class="avatar muse">콩</span>
               <span class="target-copy">
-                <strong>메타 뮤즈</strong>
+                <strong>콩콩(뮤즈)</strong>
                 <small>기획 · 아이디어 · 카피</small>
+              </span>
+              <span class="target-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="target-card" role="radio" aria-checked="false" data-target="cue">
+              <span class="avatar cue">빵</span>
+              <span class="target-copy">
+                <strong>빵폰(Cue)</strong>
+                <small>대안 제시 · 위험 검토</small>
+              </span>
+              <span class="target-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="target-card" role="radio" aria-checked="false" data-target="nunew">
+              <span class="avatar nunew">누</span>
+              <span class="target-copy">
+                <strong>누뉴</strong>
+                <small>실제 구현 · 보완 아이디어</small>
               </span>
               <span class="target-check" aria-hidden="true">✓</span>
             </button>
@@ -107,7 +123,7 @@
               placeholder="예: 이번 주 신제품 홍보 문구 3개만 뽑아 줘"
             ></textarea>
             <div class="composer-actions">
-              <span class="hint" id="order-hint">메타 뮤즈에게 1회 질문</span>
+              <span class="hint" id="order-hint">콩콩(뮤즈)에게 1회 질문</span>
               <button type="submit" class="primary-btn" id="order-send">보내기</button>
             </div>
           </form>
