@@ -713,7 +713,7 @@
       meeting_turns: meeting ? state.turns : 1,
     };
     if (meeting) {
-      payload.participants = ["agent-room", "cue", "nunew", "pickle"];
+      payload.participants = ["agent-room", "pickle", "cue", "nunew"];
     }
     els.chatSend.disabled = true;
     api("/api/muse-chat/send", { method: "POST", body: JSON.stringify(payload) })
