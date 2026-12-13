@@ -16,12 +16,12 @@
 
   var ORDER_POLL_MS = 25000;
   var FEED_POLL_MS = 28000;
-  var ALLOWED_TURNS = [4, 6, 8, 9];
+  var ALLOWED_TURNS = [4, 6, 8, 9, 12, 16];
 
   var SPEAKERS = {
     web: { name: "콩콩(뮤즈)", cls: "muse" },
     "agent-room": { name: "콩콩(뮤즈)", cls: "muse" },
-    pickle: { name: "피클 AI", cls: "pickle" },
+    pickle: { name: "마루", cls: "pickle" },
     cue: { name: "빵폰(Cue)", cls: "cue" },
     nunew: { name: "누뉴", cls: "nunew" },
   };
@@ -551,7 +551,7 @@
     if (cls === "muse") return "콩";
     if (cls === "cue") return "빵";
     if (cls === "nunew") return "누";
-    return "피";
+    return "마";
   }
 
   function agentBubble(item) {
