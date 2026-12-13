@@ -447,7 +447,7 @@
           "<time>" + escapeHtml(fmtTime(item.created_at)) + "</time>" +
           status +
           "</div>" +
-          '<p class="order-q">' + escapeHtml(item.message) + "</p>" +
+          '<p class="order-q">' + escapeHtml(item.topic || item.message) + "</p>" +
           answer +
           "</article>"
         );
@@ -539,7 +539,7 @@
       '<div class="msg user">' +
       '<div class="bubble-wrap">' +
       '<div class="name">나 ' + badge + "<time>" + escapeHtml(fmtTime(item.created_at)) + "</time></div>" +
-      '<div class="bubble">' + escapeHtml(stripMeetingHeader(item.message)) + "</div>" +
+      '<div class="bubble">' + escapeHtml(item.topic || stripMeetingHeader(item.message)) + "</div>" +
       "</div>" +
       '<span class="avatar user" aria-hidden="true">나</span>' +
       "</div>"
